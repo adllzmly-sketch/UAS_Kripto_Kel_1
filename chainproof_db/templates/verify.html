@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Verifikasi Dokumen | ChainProof</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <nav class="navbar">
+      <div class="logo">ChainProof</div>
+
+      <div class="nav-links"><!-- user nav -->
+        <a href="/">Beranda</a>
+        <a href="/register">Registrasi Dokumen</a>
+        <a href="/verify">Verifikasi Dokumen</a>
+        <a href="/chain">Blockchain Explorer</a>
+        
+      </div>
+    </nav>
+
+    <!-- Content -->
+
+    <div class="container">
+      <div class="card">
+        <h1>Verifikasi Dokumen</h1>
+
+        <p>Unggah dokumen untuk memverifikasi keaslian dan keberadaannya pada blockchain ChainProof.</p>
+
+        <br />
+
+        <form method="POST" enctype="multipart/form-data">
+          <input type="file" name="document" required />
+
+          <br />
+          <br />
+
+          <button type="submit">Verifikasi Dokumen</button>
+        </form>
+      </div>
+
+      {% if result %}
+
+      <div class="card">
+        <h2 class="valid">✅ DOKUMEN TERDAFTAR</h2>
+
+        <br />
+
+        <p>
+          <b>Status Blockchain :</b>
+          TERDAFTAR
+        </p>
+
+        <p>
+          <b>Nomor Blok :</b>
+          {{ result.index }}
+        </p>
+
+        <p>
+          <b>Waktu Registrasi :</b>
+          {{ result.formatted_time }}
+        </p>
+
+        <p>
+          <b>Status Blockchain :</b>
+
+          <span class="valid"> VALID DAN TERVERIFIKASI </span>
+        </p>
+
+        <hr />
+
+        <br />
+
+        <h3>Hash Dokumen</h3>
+
+        <div class="hash-box">{{ result.document_hash }}</div>
+
+        <br />
+
+        <h3>Hash Blok Sebelumnya</h3>
+
+        <div class="hash-box">{{ result.previous_hash }}</div>
+
+        <br />
+
+        <h3>Hash Blok Saat Ini</h3>
+
+        <div class="hash-box">{{ result.block_hash }}</div>
+
+        <br />
+
+        <h3>Daftar Tanda Tangan</h3>
+
+        {% for sig in result.signatures %}
+
+        <div class="hash-box">
+          <b>{{ sig.role|upper }}</b>
+
+          <hr />
+
+          {{ sig.signature }}
+        </div>
+
+        <br />
+
+        {% endfor %}
+      </div>
+
+      {% elif result == None and document_hash %}
+
+      <div class="card">
+        <h2 class="invalid">❌ DOKUMEN TIDAK DITEMUKAN</h2>
+
+        <br />
+
+        <p>Dokumen ini belum pernah didaftarkan pada blockchain ChainProof.</p>
+
+        <br />
+
+        <h3>Hash Dokumen Yang Diunggah</h3>
+
+        <div class="hash-box">{{ document_hash }}</div>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>

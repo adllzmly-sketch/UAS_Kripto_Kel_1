@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blockchain Explorer | ChainProof Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="admin-body">
+
+    <nav class="navbar admin-navbar">
+      <div class="logo">ChainProof <span class="admin-badge-nav">ADMIN</span></div>
+      <div class="nav-links">
+        <a href="/admin/approval">📋 Persetujuan</a>
+        <a href="/admin/chain" class="nav-active">⛓️ Blockchain Explorer</a>
+        <a href="/admin/verify">🔍 Verifikasi</a>
+        <a href="/" target="_blank" style="color:#64748b; font-size:13px;">Portal User ↗</a>
+        <a href="/admin/logout" class="btn-logout">Logout</a>
+      </div>
+    </nav>
+
+    <div class="admin-header">
+      <div class="container">
+        <h1>⛓️ Blockchain Explorer</h1>
+        <p>Tampilan seluruh blok yang tersimpan pada blockchain ChainProof — akses penuh admin.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      {% for block in chain %}
+      <div class="card block-card">
+        {% if block.index == 0 %}
+        <h2>⛓️ Genesis Block</h2>
+        <span class="badge genesis-badge">SYSTEM</span>
+        {% else %}
+        <h2>📄 Dokumen #{{ block.index }}</h2>
+        {% if block.status == 'VALID' %}
+        <span class="badge valid-badge">VALID</span>
+        {% else %}
+        <span class="badge pending-badge">MENUNGGU</span>
+        {% endif %}
+        {% endif %}
+
+        <br /><br />
+
+        <p><b>Waktu :</b> {{ block.formatted_time }}</p>
+        <p><b>Nonce :</b> {{ block.nonce }}</p>
+
+        {% if block.index != 0 %}
+        <p><b>Status :</b> {{ block.status }}</p>
+        <p><b>Persetujuan :</b> {{ block.approval_count }} / {{ block.required_approval }}</p>
+        {% endif %}
+
+        <hr /><br />
+
+        <h3>Hash Dokumen</h3>
+        <div class="hash-box">{{ block.document_hash }}</div><br />
+
+        <h3>Hash Blok Sebelumnya</h3>
+        <div class="hash-box">{{ block.previous_hash }}</div><br />
+
+        <h3>Hash Blok Saat Ini</h3>
+        <div class="hash-box">{{ block.block_hash }}</div>
+
+        {% if block.signatures %}
+        <br />
+        <h3>Daftar Tanda Tangan</h3>
+        {% for sig in block.signatures %}
+        <div class="hash-box">
+          <b>{{ sig.role|upper }}</b>
+          <hr />
+          {{ sig.signature }}
+        </div><br />
+        {% endfor %}
+        {% endif %}
+      </div>
+
+      {% if not loop.last %}
+      <div class="chain-link">⬇️</div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <footer>
+      <h3>ChainProof</h3>
+      <p>Panel Administrasi — Akses Terbatas</p>
+      <br />
+      <small>© 2026 ChainProof. Hak Cipta Dilindungi.</small>
+    </footer>
+  </body>
+</html>

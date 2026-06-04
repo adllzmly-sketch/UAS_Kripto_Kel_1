@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Registrasi Dokumen | ChainProof</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <nav class="navbar">
+      <div class="logo">ChainProof</div>
+
+      <div class="nav-links"><!-- user nav -->
+        <a href="/">Beranda</a>
+        <a href="/register">Registrasi Dokumen</a>
+        <a href="/verify">Verifikasi Dokumen</a>
+        <a href="/chain">Blockchain Explorer</a>
+        
+      </div>
+    </nav>
+
+    <!-- Content -->
+
+    <div class="container">
+      <div class="card">
+        <h1>Registrasi Dokumen</h1>
+
+        <p>Unggah dokumen untuk membuat bukti kepemilikan digital yang tersimpan permanen pada blockchain.</p>
+
+        <br />
+
+        <form method="POST" enctype="multipart/form-data">
+          <input type="file" name="document" required />
+
+          <br />
+          <br />
+
+          <button type="submit">Daftarkan Dokumen</button>
+        </form>
+      </div>
+
+      {% if success %}
+
+      <div class="card">
+        <h2 class="valid">✅ Dokumen Berhasil Dikirim</h2>
+
+        <br />
+
+        <p>Dokumen telah berhasil diunggah dan sedang menunggu proses persetujuan sebelum masuk ke blockchain.</p>
+
+        <br />
+
+        <p>
+          <b>Status :</b>
+
+          <span class="pending-badge"> MENUNGGU PERSETUJUAN </span>
+        </p>
+
+        <p>
+          <b>Persetujuan :</b>
+
+          {{ block.approval_count }} / {{ block.required_approval }}
+        </p>
+
+        <p>
+          <b>Waktu Upload :</b>
+
+          {{ block.formatted_time }}
+        </p>
+
+        <hr />
+
+        <br />
+
+        <h3>Hash Dokumen</h3>
+
+        <div class="hash-box">{{ block.document_hash }}</div>
+
+        <br />
+
+        <h3>Tanda Tangan Pemilik</h3>
+
+        {% for sig in block.signatures %}
+
+        <div class="hash-box">
+          <b>{{ sig.role|upper }}</b>
+
+          <hr />
+
+          {{ sig.signature }}
+        </div>
+
+        <br />
+
+        {% endfor %}
+
+        <div class="card" style="margin-top: 20px">
+          <p>⏳ Dokumen belum dapat diverifikasi karena masih menunggu persetujuan Reviewer/Admin.</p>
+
+          <p>
+            Setelah status menjadi
+            <b>VALID</b>, dokumen akan otomatis masuk ke blockchain.
+          </p>
+        </div>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>

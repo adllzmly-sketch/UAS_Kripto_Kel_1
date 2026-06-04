@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verifikasi Dokumen | ChainProof Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="admin-body">
+
+    <nav class="navbar admin-navbar">
+      <div class="logo">ChainProof <span class="admin-badge-nav">ADMIN</span></div>
+      <div class="nav-links">
+        <a href="/admin/approval">📋 Persetujuan</a>
+        <a href="/admin/chain">⛓️ Blockchain Explorer</a>
+        <a href="/admin/verify" class="nav-active">🔍 Verifikasi</a>
+        <a href="/" target="_blank" style="color:#64748b; font-size:13px;">Portal User ↗</a>
+        <a href="/admin/logout" class="btn-logout">Logout</a>
+      </div>
+    </nav>
+
+    <div class="admin-header">
+      <div class="container">
+        <h1>🔍 Verifikasi Dokumen</h1>
+        <p>Admin dapat memverifikasi keaslian dokumen yang ada di blockchain.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h2>Upload Dokumen untuk Diverifikasi</h2>
+        <p style="color:#94a3b8; margin-top:8px; margin-bottom:20px;">
+          Sistem akan menghitung hash SHA-256 dokumen dan mencocokkannya dengan data di blockchain.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label>Pilih Dokumen</label>
+            <input type="file" name="document" required />
+          </div>
+          <button type="submit">🔍 Verifikasi Sekarang</button>
+        </form>
+      </div>
+
+      {% if result %}
+      <div class="card">
+        <h2 class="valid">✅ DOKUMEN TERDAFTAR DI BLOCKCHAIN</h2><br />
+
+        <p><b>Nomor Blok :</b> {{ result.index }}</p>
+        <p><b>Waktu Registrasi :</b> {{ result.formatted_time }}</p>
+        <p><b>Status :</b> <span class="valid">VALID DAN TERVERIFIKASI</span></p>
+        <p><b>Persetujuan :</b> {{ result.approval_count }} / {{ result.required_approval }}</p>
+
+        <hr /><br />
+
+        <h3>Hash Dokumen</h3>
+        <div class="hash-box">{{ result.document_hash }}</div><br />
+
+        <h3>Hash Blok Sebelumnya</h3>
+        <div class="hash-box">{{ result.previous_hash }}</div><br />
+
+        <h3>Hash Blok Saat Ini</h3>
+        <div class="hash-box">{{ result.block_hash }}</div><br />
+
+        <h3>Daftar Tanda Tangan</h3>
+        {% for sig in result.signatures %}
+        <div class="hash-box">
+          <b>{{ sig.role|upper }}</b>
+          <hr />
+          {{ sig.signature }}
+        </div><br />
+        {% endfor %}
+      </div>
+
+      {% elif result == None and document_hash %}
+      <div class="card">
+        <h2 class="invalid">❌ DOKUMEN TIDAK DITEMUKAN</h2><br />
+        <p>Dokumen ini belum pernah didaftarkan atau belum disetujui masuk ke blockchain.</p><br />
+        <h3>Hash Dokumen Yang Diuji</h3>
+        <div class="hash-box">{{ document_hash }}</div>
+      </div>
+      {% endif %}
+    </div>
+
+    <footer>
+      <h3>ChainProof</h3>
+      <p>Panel Administrasi — Akses Terbatas</p>
+      <br />
+      <small>© 2026 ChainProof. Hak Cipta Dilindungi.</small>
+    </footer>
+  </body>
+</html>

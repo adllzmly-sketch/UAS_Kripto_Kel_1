@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persetujuan Dokumen | ChainProof Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="admin-body">
+
+    <nav class="navbar admin-navbar">
+      <div class="logo">ChainProof <span class="admin-badge-nav">ADMIN</span></div>
+      <div class="nav-links">
+        <a href="/admin/approval" class="nav-active">📋 Persetujuan</a>
+        <a href="/admin/chain">⛓️ Blockchain Explorer</a>
+        <a href="/admin/verify">🔍 Verifikasi</a>
+        <a href="/" target="_blank" style="color:#64748b; font-size:13px;">Portal User ↗</a>
+        <a href="/admin/logout" class="btn-logout">Logout</a>
+      </div>
+    </nav>
+
+    <div class="admin-header">
+      <div class="container">
+        <h1>Panel Administrasi</h1>
+        <p>Kelola persetujuan dokumen dan monitor blockchain ChainProof</p>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- Stats Admin -->
+      <div class="dashboard-top" style="margin-bottom: 40px;">
+        <div class="stat-card">
+          <div class="stat-icon">⛓️</div>
+          <h3>Total Blok</h3>
+          <h2>{{ total_blocks }}</h2>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <h3>Dokumen Terdaftar</h3>
+          <h2>{{ total_documents }}</h2>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <h3>Menunggu Persetujuan</h3>
+          <h2>{{ pending|length }}</h2>
+        </div>
+      </div>
+
+      <div class="explorer-header">
+        <h2>Antrian Persetujuan Dokumen</h2>
+        <p>Dokumen yang telah didaftarkan user dan menunggu tanda tangan Multi Signature.</p>
+      </div>
+
+      {% if pending|length == 0 %}
+      <div class="card" style="text-align:center; padding: 50px;">
+        <div style="font-size: 48px;">✅</div>
+        <h2 style="margin-top: 16px;">Tidak Ada Dokumen Menunggu</h2>
+        <p style="color:#94a3b8; margin-top: 8px;">Semua dokumen telah disetujui dan masuk ke blockchain.</p>
+      </div>
+
+      {% else %}
+      {% for block in pending %}
+      <div class="card approval-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2>📄 Dokumen #{{ block.index }}</h2>
+            <p style="color:#94a3b8; margin-top: 4px;">{{ block.formatted_time }}</p>
+          </div>
+          <div>
+            {% if block.status == 'VALID' %}
+            <span class="badge valid-badge">✅ VALID</span>
+            {% else %}
+            <span class="badge pending-badge">⏳ MENUNGGU ({{ block.approval_count }}/{{ block.required_approval }})</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <br />
+
+        <h3>Hash Dokumen</h3>
+        <div class="hash-box">{{ block.document_hash }}</div><br />
+
+        <h3>Tanda Tangan Saat Ini ({{ block.signatures|length }} tanda tangan)</h3>
+
+        {% if block.signatures %}
+        <div class="signature-list">
+          {% for sig in block.signatures %}
+          <div class="signature-item">
+            <div class="signature-role">{{ sig.role|upper }}</div>
+            <div class="hash-box" style="font-size:11px;">{{ sig.signature[:80] }}...</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p style="color:#64748b; font-style:italic;">Belum ada tanda tangan.</p>
+        {% endif %}
+
+        {% if block.status != 'VALID' %}
+        <br />
+        <div class="approval-buttons">
+          {% set has_reviewer = block.signatures | selectattr('role', 'equalto', 'reviewer') | list | length > 0 %}
+          {% set has_admin = block.signatures | selectattr('role', 'equalto', 'admin') | list | length > 0 %}
+
+          {% if not has_reviewer %}
+          <a href="/admin/approve/reviewer/{{ block.index }}" class="btn-reviewer">✍️ Setujui sebagai Reviewer</a>
+          {% else %}
+          <span class="btn-signed">✅ Reviewer sudah tanda tangan</span>
+          {% endif %}
+
+          {% if not has_admin %}
+          <a href="/admin/approve/admin/{{ block.index }}" class="btn-admin">🔐 Setujui sebagai Admin</a>
+          {% else %}
+          <span class="btn-signed">✅ Admin sudah tanda tangan</span>
+          {% endif %}
+        </div>
+        {% else %}
+        <br />
+        <div class="valid" style="padding: 12px; background:#052e16; border-radius:8px; border: 1px solid #16a34a;">
+          ✅ Dokumen telah memenuhi syarat Multi Signature dan dinyatakan <b>VALID</b>. Sudah masuk ke blockchain.
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+
+    </div>
+
+    <footer>
+      <h3>ChainProof</h3>
+      <p>Panel Administrasi — Akses Terbatas</p>
+      <br />
+      <small>© 2026 ChainProof. Hak Cipta Dilindungi.</small>
+    </footer>
+  </body>
+</html>

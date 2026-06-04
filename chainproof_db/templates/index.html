@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChainProof | Verifikasi Dokumen Blockchain</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <nav class="navbar">
+      <div class="logo">ChainProof</div>
+
+      <div class="nav-links"><!-- user nav -->
+        <a href="/">Beranda</a>
+        <a href="/register">Registrasi Dokumen</a>
+        <a href="/verify">Verifikasi Dokumen</a>
+        <a href="/chain">Blockchain Explorer</a>
+        
+      </div>
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+      <div class="container">
+        <h1>Verifikasi Keaslian Dokumen Berbasis Blockchain</h1>
+
+        <p>Platform verifikasi dokumen yang aman, transparan, dan tidak dapat dimanipulasi menggunakan teknologi Blockchain, SHA-256, Proof of Work, dan Tanda Tangan Digital.</p>
+
+        <div class="hero-buttons">
+          <a href="/register" class="btn"> Registrasi Dokumen </a>
+
+          <a href="/verify" class="btn btn-outline"> Verifikasi Dokumen </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Sistem -->
+
+    <div class="container">
+      <h2 class="section-title">Alur Sistem ChainProof</h2>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>1. Registrasi Dokumen</h3>
+
+          <p>Pemilik dokumen mengunggah file ke sistem dan menghasilkan hash SHA-256.</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>2. Multi Signature</h3>
+
+          <p>Reviewer dan Admin memberikan persetujuan terhadap dokumen yang diajukan.</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>3. Blockchain</h3>
+
+          <p>Dokumen yang telah memenuhi syarat persetujuan akan disimpan ke blockchain.</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>4. Verifikasi</h3>
+
+          <p>Pihak ketiga dapat memverifikasi keaslian dokumen melalui sistem.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 class="section-title">Dashboard Blockchain</h2>
+
+    <div class="dashboard-top">
+      <div class="stat-card">
+        <div class="stat-icon">⛓️</div>
+        <h3>Total Blok</h3>
+        <h2>{{ total_blocks }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <h3>Dokumen Terdaftar</h3>
+        <h2>{{ total_documents }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🛡️</div>
+        <h3>Status Blockchain</h3>
+
+        {% if valid %}
+        <h2 class="valid">AMAN</h2>
+        {% else %}
+        <h2 class="invalid">TERDETEKSI MANIPULASI</h2>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dashboard-bottom">
+      <div class="stat-card">
+        <div class="stat-icon">🌐</div>
+        <h3>API Verifikasi</h3>
+        <h2 class="valid">AKTIF</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <h3>Menunggu Persetujuan</h3>
+        <h2>{{ pending_documents }}</h2>
+      </div>
+    </div>
+
+    <!-- Fitur -->
+
+    <div class="container">
+      <h2 class="section-title">Fitur Utama</h2>
+
+      <div class="stats">
+        <div class="card">🔐 Hashing SHA-256</div>
+
+        <div class="card">✍️ Tanda Tangan Digital</div>
+
+        <div class="card">⛏️ Proof of Work</div>
+
+        <div class="card">⛓️ Blockchain Explorer</div>
+
+        <div class="card">🛡️ Deteksi Manipulasi</div>
+
+        <div class="card">🌐 API Verifikasi Publik</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+      <h3>ChainProof</h3>
+
+      <p>Platform Verifikasi Dokumen Berbasis Blockchain</p>
+
+      <br />
+
+      <small>© 2026 ChainProof. Hak Cipta Dilindungi.</small><br/><a href="/admin/login" class="admin-portal-link">🔐 Portal Admin</a>
+    </footer>
+  </body>
+</html>

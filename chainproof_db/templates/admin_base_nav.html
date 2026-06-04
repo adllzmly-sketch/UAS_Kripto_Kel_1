@@ -1,0 +1,11 @@
+<!-- Admin Navbar - include di setiap halaman admin -->
+<nav class="navbar admin-navbar">
+  <div class="logo">ChainProof <span class="admin-badge-nav">ADMIN</span></div>
+  <div class="nav-links">
+    <a href="/admin/approval" {% if active == 'approval' %}class="nav-active"{% endif %}>📋 Persetujuan</a>
+    <a href="/admin/chain" {% if active == 'chain' %}class="nav-active"{% endif %}>⛓️ Blockchain Explorer</a>
+    <a href="/admin/verify" {% if active == 'verify' %}class="nav-active"{% endif %}>🔍 Verifikasi</a>
+    <a href="/" target="_blank" style="color:#64748b;">Portal User ↗</a>
+    <a href="/admin/logout" class="btn-logout">Logout</a>
+  </div>
+</nav>
